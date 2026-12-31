@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);CS1591</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>AmbesaSql.Randomness.DotNet</PackageId>
+		<Version>1.0.0</Version>
+		<Title>AmbesaSQL® random values of .NET</Title>
+		<Authors>Sergi Ortiz Gómez</Authors>
+		<Copyright>© 2026 Sergi Ortiz Gómez. AmbesaSQL® is a registered trademark.</Copyright>
+		<Description>The random values of .NET for AmbesaSQL®, the SQL database that returns complete objects as nested JSON: where the engine embedded in an application takes the values of RANDOM() and of the UUID functions. AmbesaSql.Disk, AmbesaSql.Memory and AmbesaSql.Browser bring it with the engine and everything else it needs.</Description>
+		<PackageTags>ambesasql sql database json embedded random uuid</PackageTags>
+		<PackageProjectUrl>https://ambesasql.com</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/ambesasql/ambesasql-randomness-dotnet</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageLicenseFile>EULA.txt</PackageLicenseFile>
+		<PackageIcon>icon.png</PackageIcon>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" Visible="false" />
+		<None Include="..\EULA.txt;..\EULA.en.txt" Pack="true" PackagePath="\" Visible="false" />
+		<None Include="icon.png" Pack="true" PackagePath="\" Visible="false" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AmbesaSql" Version="1.0.0" />
+	</ItemGroup>
+
+</Project>
